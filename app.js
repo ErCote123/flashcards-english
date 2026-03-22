@@ -5,7 +5,9 @@ let fileLoaded = false;
 
 const el = (id) => document.getElementById(id);
 
-const fileInput = el("fileInput");
+// ❌ Eliminamos uso de fileInput
+// const fileInput = el("fileInput");
+
 const directionSel = el("direction");
 const typeFilterSel = el("typeFilter");
 const practiceModeSel = el("practiceMode");
@@ -67,7 +69,7 @@ function getWordStat(c){
   return ws[cardKey(c)] || {hits:0, misses:0};
 }
 
-/* ------------------- CSV/JSON ------------------- */
+/* ------------------- CSV ------------------- */
 
 function splitCSVLine(line){
   const out = [];
@@ -101,16 +103,14 @@ function parseCSV(text){
   return out;
 }
 
-async function loadFile(file){
-  const text = await file.text();
-  const name = file.name.toLowerCase();
-  if(name.endsWith(".json")){
-    const data = JSON.parse(text);
-    return (Array.isArray(data) ? data : [])
-      .map(x => ({en: x.en?.trim(), es: x.es?.trim()}))
-      .filter(x => x.en && x.es);
-  }
-  return parseCSV(text);
+/* ------------------- 🔥 CARGA AUTOMÁTICA CSV ------------------- */
+
+async function loadDefaultCSV(){
+  const res = await fetch("vocabulario.csv");
+  const text = await res.text();
+  const raw = parseCSV(text);
+  deck = raw.map(c => ({...c, type: detectType(c.en)}));
+  fileLoaded = true;
 }
 
 /* ------------------- Detección phrasal ------------------- */
@@ -239,16 +239,12 @@ resetStatsBtn.addEventListener("click", () => {
   alert("Estadísticas reiniciadas.");
 });
 
-startBtn.addEventListener("click", async () => {
-  const file = fileInput.files?.[0];
-  if(!file){
-    alert("Elige un archivo CSV o JSON primero.");
-    return;
-  }
+/* 🔥 BOTÓN START MODIFICADO */
 
-  const raw = await loadFile(file);
-  deck = raw.map(c => ({...c, type: detectType(c.en)}));
-  fileLoaded = true;
+startBtn.addEventListener("click", async () => {
+  if(!fileLoaded){
+    await loadDefaultCSV();
+  }
   startSession();
 });
 
