@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flashcards Inglés</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Flashcards Inglés ↔ Español</h1>
+      <p class="sub">Todo local. Carga tu archivo y practica.</p>
+    </header>
+
+    <section class="panel">
+      <div class="row">
+        <label class="file">
+          <input id="fileInput" type="file" accept=".csv,.json" />
+          <span>Elegir archivo (CSV/JSON)</span>
+        </label>
+
+        <select id="direction">
+          <option value="en-es">Inglés → Español</option>
+          <option value="es-en">Español → Inglés</option>
+          <option value="mix">Mezclado</option>
+        </select>
+
+        <select id="typeFilter">
+          <option value="all">Todo</option>
+          <option value="vocab">Solo vocabulario</option>
+          <option value="phrasal">Solo phrasal verbs</option>
+        </select>
+
+        <select id="practiceMode">
+          <option value="normal">Práctica normal</option>
+          <option value="hard">Repasar más falladas</option>
+        </select>
+
+        <label class="chk">
+          <input id="shuffle" type="checkbox" checked />
+          <span>Barajar</span>
+        </label>
+      </div>
+
+      <div class="row">
+        <button id="startBtn">Empezar</button>
+        <button id="resetStatsBtn" class="secondary">Reiniciar stats</button>
+      </div>
+    </section>
+
+    <main class="cardArea">
+      <div id="card" class="card hidden" tabindex="0">
+        <div class="label" id="labelTop">—</div>
+        <div class="word" id="prompt">Carga un archivo y pulsa “Empezar”</div>
+        <div class="answer" id="answer"></div>
+      </div>
+
+      <div class="controls">
+        <button id="showBtn" disabled>Mostrar respuesta</button>
+        <button id="knowBtn" class="good" disabled>La sabía ✅</button>
+        <button id="dontKnowBtn" class="bad" disabled>No la sabía ❌</button>
+        <button id="nextBtn" class="secondary" disabled>Siguiente →</button>
+      </div>
+
+      <section class="stats">
+        <div><strong>Aciertos:</strong> <span id="hits">0</span></div>
+        <div><strong>Fallos:</strong> <span id="misses">0</span></div>
+        <div><strong>Progreso:</strong> <span id="progress">0/0</span></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
